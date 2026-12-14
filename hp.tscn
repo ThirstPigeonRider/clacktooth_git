@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://bbkn8evso2bm8"]
+
+[ext_resource type="Script" uid="uid://drltydeq4mkot" path="res://hp.gd" id="1_826j4"]
+[ext_resource type="Texture2D" uid="uid://dgauo48310v08" path="res://assets/hp_teeth2.png" id="1_f4wnk"]
+[ext_resource type="Texture2D" uid="uid://bckrb2ykndbxq" path="res://assets/hp_teeth1.png" id="2_826j4"]
+[ext_resource type="Texture2D" uid="uid://vg70u6nc776o" path="res://assets/hp3.png" id="3_1tt53"]
+[ext_resource type="Texture2D" uid="uid://5tyiba7ycy1y" path="res://assets/hp2.png" id="4_0vq10"]
+[ext_resource type="Texture2D" uid="uid://deay32fgmvifm" path="res://assets/hp1.png" id="5_pcuvm"]
+[ext_resource type="Texture2D" uid="uid://baxjvoetx6gqe" path="res://assets/hp_key.png" id="6_vm5xg"]
+[ext_resource type="Script" uid="uid://bv8efvxilgty1" path="res://key.gd" id="8_1tt53"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4wnk"]
+atlas = ExtResource("6_vm5xg")
+region = Rect2(0, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_826j4"]
+atlas = ExtResource("6_vm5xg")
+region = Rect2(1280, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tt53"]
+atlas = ExtResource("6_vm5xg")
+region = Rect2(2560, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vq10"]
+atlas = ExtResource("6_vm5xg")
+region = Rect2(0, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcuvm"]
+atlas = ExtResource("6_vm5xg")
+region = Rect2(1280, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm5xg"]
+atlas = ExtResource("6_vm5xg")
+region = Rect2(2560, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7gms"]
+atlas = ExtResource("6_vm5xg")
+region = Rect2(0, 2560, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sk06h"]
+atlas = ExtResource("6_vm5xg")
+region = Rect2(1280, 2560, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uumik"]
+atlas = ExtResource("6_vm5xg")
+region = Rect2(2560, 2560, 1280, 1280)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p5v7p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4wnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_826j4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tt53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vq10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcuvm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vm5xg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7gms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sk06h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uumik")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="Animation" id="Animation_0vq10"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_pcuvm"]
+resource_name = "wind"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vm5xg"]
+_data = {
+&"RESET": SubResource("Animation_0vq10"),
+&"wind": SubResource("Animation_pcuvm")
+}
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1759426668]
+offset = Vector2(10, -30)
+scale = Vector2(0.15, 0.15)
+transform = Transform2D(0.15, 0, 0, 0.15, 10, -30)
+script = ExtResource("1_826j4")
+
+[node name="Container" type="Container" parent="." unique_id=848254162]
+offset_right = 1406.6666
+offset_bottom = 846.6666
+
+[node name="upper_teeth" type="TextureRect" parent="Container" unique_id=1804219637]
+layout_mode = 2
+texture = ExtResource("1_f4wnk")
+
+[node name="lower_teeth" type="TextureRect" parent="Container" unique_id=1050198253]
+layout_mode = 2
+texture = ExtResource("2_826j4")
+
+[node name="hp1" type="TextureRect" parent="Container" unique_id=710093069]
+layout_mode = 2
+texture = ExtResource("3_1tt53")
+
+[node name="hp2" type="TextureRect" parent="Container" unique_id=769088578]
+layout_mode = 2
+texture = ExtResource("4_0vq10")
+
+[node name="hp3" type="TextureRect" parent="Container" unique_id=634606298]
+layout_mode = 2
+texture = ExtResource("5_pcuvm")
+
+[node name="key" type="AnimatedSprite2D" parent="Container" unique_id=482196794]
+position = Vector2(633.3333, 646.6666)
+sprite_frames = SubResource("SpriteFrames_p5v7p")
+script = ExtResource("8_1tt53")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Container/key" unique_id=1092903101]
+libraries/ = SubResource("AnimationLibrary_vm5xg")

@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://bcghims8qar7k"]
+
+[ext_resource type="Script" uid="uid://5tc5hes6cwwf" path="res://lump.gd" id="1_6tuyv"]
+[ext_resource type="Texture2D" uid="uid://2e2j3qfs716" path="res://assets/lump_of_eyes.png" id="1_dc0ux"]
+[ext_resource type="PackedScene" uid="uid://366usy3ilq77" path="res://eye_bullet.tscn" id="3_y06g3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tuyv"]
+atlas = ExtResource("1_dc0ux")
+region = Rect2(0, 0, 1028, 1028)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y06g3"]
+atlas = ExtResource("1_dc0ux")
+region = Rect2(2056, 1028, 1028, 1028)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vbe5"]
+atlas = ExtResource("1_dc0ux")
+region = Rect2(1028, 0, 1028, 1028)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yj82"]
+atlas = ExtResource("1_dc0ux")
+region = Rect2(2056, 0, 1028, 1028)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6asjt"]
+atlas = ExtResource("1_dc0ux")
+region = Rect2(0, 1028, 1028, 1028)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1i3f"]
+atlas = ExtResource("1_dc0ux")
+region = Rect2(1028, 1028, 1028, 1028)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y06g3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tuyv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y06g3")
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vbe5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7yj82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6asjt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1i3f")
+}],
+"loop": true,
+"name": &"reload",
+"speed": 7.0
+}]
+
+[sub_resource type="Animation" id="Animation_y06g3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_0vbe5"]
+resource_name = "empty"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"empty"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_7yj82"]
+resource_name = "loaded"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_6asjt"]
+resource_name = "reload"
+length = 0.75
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"reload"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t1i3f"]
+_data = {
+&"RESET": SubResource("Animation_y06g3"),
+&"empty": SubResource("Animation_0vbe5"),
+&"loaded": SubResource("Animation_7yj82"),
+&"reload": SubResource("Animation_6asjt")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0vbe5"]
+size = Vector2(529, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y06g3"]
+size = Vector2(44, 83)
+
+[node name="lump_of_eyes" type="Node2D" unique_id=1140914530]
+script = ExtResource("1_6tuyv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=863358563]
+position = Vector2(3.9999998, -1)
+scale = Vector2(0.23540857, 0.23540857)
+sprite_frames = SubResource("SpriteFrames_y06g3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=1290825891]
+libraries/ = SubResource("AnimationLibrary_t1i3f")
+
+[node name="range" type="Area2D" parent="." unique_id=2066693058]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="range" unique_id=1950112046]
+position = Vector2(254.5, -6)
+shape = SubResource("RectangleShape2D_0vbe5")
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1513677251]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=300524343]
+position = Vector2(12, -6.5)
+shape = SubResource("RectangleShape2D_y06g3")
+
+[node name="eye_bullet" parent="." unique_id=1872453108 instance=ExtResource("3_y06g3")]
+visible = false
+
+[connection signal="activate" from="." to="eye_bullet" method="_on_lump_of_eyes_activate"]
+[connection signal="body_entered" from="range" to="." method="_on_range_body_entered"]
+[connection signal="body_exited" from="range" to="." method="_on_range_body_exited"]
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="shot" from="eye_bullet" to="." method="_on_eye_bullet_shot"]

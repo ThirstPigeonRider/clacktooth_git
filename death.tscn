@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dg3x3q0d177x3"]
+
+[ext_resource type="Script" uid="uid://bp28ad0hobhed" path="res://death.gd" id="1_4868a"]
+[ext_resource type="Shader" uid="uid://cvi7u8207n0ex" path="res://assets/fog.gdshader" id="1_iiqym"]
+[ext_resource type="Texture2D" uid="uid://byuej4lb45kkd" path="res://assets/new_noise_texture_2d.tres" id="2_nh7ut"]
+[ext_resource type="Texture2D" uid="uid://q2txep58wdoi" path="res://assets/death screen.png" id="3_nh7ut"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lknwv"]
+shader = ExtResource("1_iiqym")
+shader_parameter/noise_texture = ExtResource("2_nh7ut")
+shader_parameter/smoke_color = Color(0.8, 0.8, 0.8, 1)
+shader_parameter/distortion_speed = 0.2
+shader_parameter/density = 0.130000006175
+
+[node name="death" type="Node2D" unique_id=1780799874]
+script = ExtResource("1_4868a")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1112552418]
+offset_left = -1.0
+offset_right = 1161.0
+offset_bottom = 655.0
+color = Color(0.07868057, 0.0807564, 0.08646961, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=120924409]
+material = SubResource("ShaderMaterial_lknwv")
+offset_left = -2.0
+offset_right = 1160.0
+offset_bottom = 655.0
+color = Color(0.07868057, 0.0807564, 0.08646961, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1953012824]
+position = Vector2(548, 387.00003)
+scale = Vector2(0.7684825, 0.7684825)
+texture = ExtResource("3_nh7ut")

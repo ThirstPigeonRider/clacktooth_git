@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://366usy3ilq77"]
+
+[node name="eye_bullet" type="CharacterBody2D" unique_id=359191958]

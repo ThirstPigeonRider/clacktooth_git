@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://glcl7cnlg1v3"]
+
+[ext_resource type="Script" uid="uid://cub5xihpniptk" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://c1y1ewwcif8mw" path="res://assets/start button.png" id="2_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://cc2n6hpm2sewp" path="res://assets/quit button.png" id="3_jix8l"]
+[ext_resource type="Texture2D" uid="uid://duyeucevwcfsx" path="res://assets/logo.png" id="4_glbon"]
+[ext_resource type="Texture2D" uid="uid://cicgd4osty3nx" path="res://assets/press start.png" id="6_nlkkf"]
+[ext_resource type="Shader" uid="uid://c8xnsw2hyxetf" path="res://fog.gdshader" id="7_8qtwp"]
+[ext_resource type="AudioStream" uid="uid://bnv80vcqvam3a" path="res://assets/clackerclattle_39fcdc15-5c3a-4f60-8615-9995b96379e4.wav" id="7_qe12f"]
+[ext_resource type="Texture2D" uid="uid://byuej4lb45kkd" path="res://assets/new_noise_texture_2d.tres" id="8_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://dgauo48310v08" path="res://assets/hp_teeth2.png" id="9_0k4wn"]
+[ext_resource type="Script" uid="uid://c800ky7psaey0" path="res://lower_jaw.gd" id="9_j5v2v"]
+[ext_resource type="Texture2D" uid="uid://bckrb2ykndbxq" path="res://assets/hp_teeth1.png" id="10_j5v2v"]
+[ext_resource type="Script" uid="uid://bn4h14hmr3r63" path="res://upper_jaw.gd" id="11_j5v2v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iotk1"]
+shader = ExtResource("7_8qtwp")
+shader_parameter/noise_texture = ExtResource("8_0o4t1")
+shader_parameter/smoke_color = Color(0.8, 0.8, 0.8, 1)
+shader_parameter/distortion_speed = 0.2
+shader_parameter/density = 0.134000006365
+
+[node name="main_menu" type="Node2D" unique_id=457700837]
+script = ExtResource("1_06t4h")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2051875909]
+offset_left = -1.0
+offset_right = 1161.0
+offset_bottom = 655.0
+color = Color(0.07868057, 0.0807564, 0.08646961, 1)
+
+[node name="button_manager" type="Control" parent="." unique_id=2094735721]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="start" type="TextureButton" parent="button_manager" unique_id=138963647]
+visible = false
+layout_mode = 0
+offset_left = 183.0
+offset_top = 297.0
+offset_right = 489.0
+offset_bottom = 603.0
+texture_normal = ExtResource("2_7vrkn")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Sprite2D3" type="Sprite2D" parent="button_manager/start" unique_id=517297341]
+modulate = Color(0, 0, 0, 1)
+show_behind_parent = true
+position = Vector2(152.625, 163.37503)
+scale = Vector2(0.31639105, 0.3027723)
+texture = ExtResource("2_7vrkn")
+
+[node name="quit" type="TextureButton" parent="button_manager" unique_id=193662227]
+visible = false
+layout_mode = 0
+offset_left = 584.0
+offset_top = 322.0
+offset_right = 898.13934
+offset_bottom = 570.0
+texture_normal = ExtResource("3_jix8l")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Sprite2D4" type="Sprite2D" parent="button_manager/quit" unique_id=1434617288]
+modulate = Color(0, 0, 0, 1)
+show_behind_parent = true
+position = Vector2(157, 137.68753)
+scale = Vector2(0.3190662, 0.26909047)
+texture = ExtResource("2_7vrkn")
+
+[node name="Sprite2D2" type="Sprite2D" parent="button_manager" unique_id=957072195]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(565.99994, 215.99998)
+scale = Vector2(0.38180923, 0.3827821)
+texture = ExtResource("4_glbon")
+
+[node name="Sprite2D" type="Sprite2D" parent="button_manager" unique_id=1860749613]
+position = Vector2(564.00006, 207)
+scale = Vector2(0.3725681, 0.3725681)
+texture = ExtResource("4_glbon")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=300465144]
+stream = ExtResource("7_qe12f")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2015254479]
+position = Vector2(574.00006, 557)
+scale = Vector2(0.6848248, 0.6848248)
+texture = ExtResource("6_nlkkf")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1486193563]
+material = SubResource("ShaderMaterial_iotk1")
+offset_right = 1160.0
+offset_bottom = 653.0
+color = Color(0.62967473, 0.62967473, 0.6296747, 1)
+
+[node name="lower_jaw" type="CharacterBody2D" parent="." unique_id=77844685]
+script = ExtResource("9_j5v2v")
+
+[node name="Sprite2D" type="Sprite2D" parent="lower_jaw" unique_id=1061575461]
+position = Vector2(607, 476)
+scale = Vector2(1.9080081, 1.9080081)
+texture = ExtResource("9_0k4wn")
+
+[node name="upper_jaw" type="CharacterBody2D" parent="." unique_id=1692333355]
+script = ExtResource("11_j5v2v")
+
+[node name="Sprite2D" type="Sprite2D" parent="upper_jaw" unique_id=223223059]
+position = Vector2(603, -133.00006)
+scale = Vector2(1.8898438, 1.8898438)
+texture = ExtResource("10_j5v2v")
+
+[connection signal="pressed" from="button_manager/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="button_manager/quit" to="." method="_on_quit_pressed"]

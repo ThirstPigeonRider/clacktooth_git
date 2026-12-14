@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://366usy3ilq77"]
+
+[ext_resource type="Script" uid="uid://bhjnpcthri0ob" path="res://eye_bullet.gd" id="1_kmb6k"]
+[ext_resource type="Texture2D" uid="uid://bmpfbd2ifm3tx" path="res://assets/lump_of_eyes_projectile.png" id="1_vujww"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vujww"]
+radius = 115.2084
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kmb6k"]
+radius = 30.066593
+
+[node name="eye_bullet" type="CharacterBody2D" unique_id=1872453108]
+script = ExtResource("1_kmb6k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1070059349]
+scale = Vector2(0.235, 0.235)
+texture = ExtResource("1_vujww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1907262738]
+position = Vector2(14, -9.999999)
+scale = Vector2(0.235, 0.235)
+shape = SubResource("CircleShape2D_vujww")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=105405472]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=633699158]
+position = Vector2(14, -9)
+shape = SubResource("CircleShape2D_kmb6k")
+
+[node name="Timer" type="Timer" parent="." unique_id=827479249]
+wait_time = 3.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

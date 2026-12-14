@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://db41chvpg87xk"]
+
+[ext_resource type="Texture2D" uid="uid://bwnq0vy0f03ba" path="res://assets/ending.png" id="1_fsb5k"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dmh3q"]
+font_size = 34
+
+[node name="ending" type="Node2D" unique_id=1278475987]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=917323480]
+position = Vector2(766, 293)
+scale = Vector2(0.72665364, 0.72665364)
+texture = ExtResource("1_fsb5k")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1226967258]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(18, 292)
+scale = Vector2(0.72665364, 0.72665364)
+texture = ExtResource("1_fsb5k")
+
+[node name="Label" type="Label" parent="." unique_id=993957055]
+offset_left = 18.0
+offset_top = 160.0
+offset_right = 1266.0
+offset_bottom = 703.0
+text = "THANKS FOR PLAYING 
+:DDDDDD
+ (sorry for the lazy 
+ending i had 10 
+mins left)"
+label_settings = SubResource("LabelSettings_dmh3q")

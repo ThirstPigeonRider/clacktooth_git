@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://dge5680ch7p2t"]
+
+[ext_resource type="Script" uid="uid://bumtngvomhsv" path="res://the_lemon.gd" id="1_t2dcu"]
+[ext_resource type="Texture2D" uid="uid://b5eb7ligfnhou" path="res://assets/the_lemon.png" id="1_t3gy2"]
+[ext_resource type="Script" uid="uid://dbcb2u2ngxl04" path="res://animated_sprite_2d_lemon.gd" id="3_s4nxn"]
+[ext_resource type="Texture2D" uid="uid://l18da8awnai6" path="res://assets/attack indicator.png" id="4_p6sc0"]
+[ext_resource type="AudioStream" uid="uid://12r7a6kxu71c" path="res://assets/reallemonscream_c5a414d3-bed6-4d59-9f68-404003247376.mp3" id="5_jhf34"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2dcu"]
+atlas = ExtResource("1_t3gy2")
+region = Rect2(1028, 0, 1028, 1028)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4nxn"]
+atlas = ExtResource("1_t3gy2")
+region = Rect2(0, 1028, 1028, 1028)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6sc0"]
+atlas = ExtResource("1_t3gy2")
+region = Rect2(0, 0, 1028, 1028)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jhf34"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2dcu")
+}],
+"loop": true,
+"name": &"dashing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4nxn")
+}],
+"loop": true,
+"name": &"sleeping",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p6sc0")
+}],
+"loop": true,
+"name": &"wake",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_p6sc0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"sleeping"]
+}
+
+[sub_resource type="Animation" id="Animation_jhf34"]
+resource_name = "dashing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"dashing"]
+}
+
+[sub_resource type="Animation" id="Animation_j0a0v"]
+resource_name = "sleeping"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"sleeping"]
+}
+
+[sub_resource type="Animation" id="Animation_0710u"]
+resource_name = "wake"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"wake"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d6dax"]
+_data = {
+&"RESET": SubResource("Animation_p6sc0"),
+&"dashing": SubResource("Animation_jhf34"),
+&"sleeping": SubResource("Animation_j0a0v"),
+&"wake": SubResource("Animation_0710u")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s4nxn"]
+radius = 28.0
+height = 96.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p6sc0"]
+radius = 475.10526
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jhf34"]
+radius = 45.0
+height = 128.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1879897342]
+script = ExtResource("1_t2dcu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2066490876]
+position = Vector2(-1.9999943, 2.000002)
+scale = Vector2(0.22422178, 0.22422178)
+sprite_frames = SubResource("SpriteFrames_jhf34")
+animation = &"sleeping"
+script = ExtResource("3_s4nxn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=353089839]
+libraries/ = SubResource("AnimationLibrary_d6dax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=331332715]
+position = Vector2(-3, -6)
+shape = SubResource("CapsuleShape2D_s4nxn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1726504058]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1967513418]
+position = Vector2(-3, -6)
+shape = SubResource("CircleShape2D_p6sc0")
+
+[node name="lemon_timer" type="Timer" parent="." unique_id=214178749]
+
+[node name="attack_indicator" type="Sprite2D" parent="." unique_id=797208824]
+visible = false
+position = Vector2(0, -90)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("4_p6sc0")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1108607331]
+stream = ExtResource("5_jhf34")
+max_distance = 1035.0
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1805620177]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=47297400]
+shape = SubResource("CapsuleShape2D_jhf34")
+debug_color = Color(0.7115466, 0.067142524, 0.13204366, 0.41960785)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="lemon_timer" to="." method="_on_lemon_timer_timeout"]
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
